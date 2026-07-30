@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fechamento de Braço, Costas e Pernas em Santo André | Dam Tattoo Studio</title>
@@ -66,7 +65,6 @@
 
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
-  html.js .reveal{ opacity: 0; }
   body{
     margin: 0;
     background-color: var(--bg);
@@ -213,22 +211,25 @@
   }
   .hero-ctas .btn{ padding: 0 26px; height: 52px; font-size: 1rem; }
 
-  /* hero entrance: animates on load, not on scroll */
+  /* hero entrance: anima sozinho ao carregar, via CSS puro (não depende de JS) */
   .hero-anim{
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    animation: heroIn 0.7s var(--ease) forwards;
   }
-  html.js .hero-anim.play{ opacity: 1; transform: translateY(0); }
-  html:not(.js) .hero-anim{ opacity: 1; transform: none; }
+  @keyframes heroIn{
+    from{ opacity: 0; transform: translateY(20px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
 
   /* ---------- REVEAL ON SCROLL ---------- */
+  /* visível por padrão: se o JS não rodar, o conteúdo aparece normalmente,
+     só perde o efeito de "subida" ao rolar a tela */
   .reveal{
-    transform: translateY(20px);
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    opacity: 1;
+    transform: translateY(16px);
+    transition: transform 0.6s var(--ease);
   }
-  .reveal.visivel{ opacity: 1; transform: translateY(0); }
-  html:not(.js) .reveal{ opacity: 1 !important; transform: none !important; }
+  .reveal.visivel{ transform: translateY(0); }
 
   /* ---------- SERVIÇOS ---------- */
   .section-head{ max-width: 62ch; margin-bottom: 36px; }
@@ -526,10 +527,10 @@
     .reveal, .hero-anim{ opacity: 1 !important; transform: none !important; }
   }
 
-  .stagger-1{ transition-delay: 0ms; }
-  .stagger-2{ transition-delay: 80ms; }
-  .stagger-3{ transition-delay: 160ms; }
-  .stagger-4{ transition-delay: 240ms; }
+  .stagger-1{ transition-delay: 0ms; animation-delay: 0ms; }
+  .stagger-2{ transition-delay: 80ms; animation-delay: 80ms; }
+  .stagger-3{ transition-delay: 160ms; animation-delay: 160ms; }
+  .stagger-4{ transition-delay: 240ms; animation-delay: 240ms; }
 </style>
 </head>
 <body>
@@ -704,9 +705,8 @@
 
 <script>
 (function(){
-  // ativa a animação do hero assim que o JS carrega
-  document.querySelectorAll('.hero-anim').forEach(function(el){ el.classList.add('play'); });
-
+  // o conteúdo já é visível por CSS puro; isto só adiciona
+  // o efeito de "subida" ao rolar a tela, quando o JS funciona
   function revealAll(){
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visivel'); });
   }
@@ -730,7 +730,6 @@
     revealAll();
   }
 
-  // rede de segurança: garante que nada fique invisível pra sempre
   setTimeout(revealAll, 1500);
 })();
 </script>
